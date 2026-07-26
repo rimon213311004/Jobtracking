@@ -4,7 +4,7 @@ A modern job application tracker built with a Node.js backend and a Next.js fron
 
 ## Live Demo
 
-- [jobtracking-258yc1m1c-rimon5.vercel.app](https://vercel.com/rimon5/jobtracking/GTU9m7ffWPCWQ6Ppm6Mk6SNMWQeX)
+- [jobtracking-258yc1m1c-rimon5.vercel.app](https://jobtracking-git-main-rimon5.vercel.app/)
 
 ## Features
 
