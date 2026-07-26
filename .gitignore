@@ -1,3 +1,17 @@
 node_modules/
 dist/
+
+# env files — never commit; these hold the Mongo password and bdjobs tokens
 .env
+.env.*
+!.env.example
+
+# build output
+.next/
+out/
+build/
+*.tsbuildinfo
+
+# editor / os
+.DS_Store
+.vercel
