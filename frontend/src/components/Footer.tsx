@@ -13,10 +13,11 @@ export default function Footer() {
               src="/re.jpg"
               alt="Raihan Rimon"
               fill
-              sizes="56px"
+              // Zoomed well past the 56px box, so fetch a sharper source than that.
+              sizes="256px"
               className="object-cover"
-              // The source is a wide landscape shot; zoom in on the face.
-              style={{ transform: 'scale(4.2)', transformOrigin: '59% 40%' }}
+              // The source is a wide landscape shot; frame the face.
+              style={{ transform: 'scale(3.4)', transformOrigin: '58% 44%' }}
             />
           </div>
 
