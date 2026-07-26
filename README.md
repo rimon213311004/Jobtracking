@@ -1,76 +1,124 @@
-# Job Tracker
+# Job Tracking App
 
-Real-time job application tracker. Applications submitted on bdjobs are pulled in
-automatically and pushed to the dashboard over websockets.
+A modern job application tracker built with a Node.js backend and a Next.js frontend. It helps you manage applications, track progress by status, view monthly trends, monitor employer interest, and sync data from bdjobs in real time.
 
-- `backend/` — Express + MongoDB Atlas + Socket.IO, and the bdjobs sync service
-- `frontend/` — Next.js dashboard with a live 3D hero scene
+## Live Demo
+
+- [jobtracking-258yc1m1c-rimon5.vercel.app](https://vercel.com/rimon5/jobtracking/GTU9m7ffWPCWQ6Ppm6Mk6SNMWQeX)
 
 ## Features
 
-- **Sign in** — single fixed account, credentials in `backend/.env`
-- **Cards** — every application as a card, filterable by status and searchable
-  by company, role, or location
-- **By month** — applications grouped by the month you applied, each row showing
-  the company, role, and location
-- **Interest** — which companies opened your profile and which shortlisted you
-- **Live sync** — new applications and employer activity stream in over websockets
+- Secure login for the dashboard
+- Add, update, and delete job applications
+- Filter applications by status
+- Search by company, role, or location
+- View applications grouped by month
+- Track employer interest and profile activity
+- Real-time updates through Socket.IO
+- Automatic and manual bdjobs sync support
 
-> `server/` and `client/` are an earlier prototype and are no longer used.
+## Tech Stack
 
-## Setup
+- Frontend: Next.js, React, Tailwind CSS, Framer Motion, Three.js
+- Backend: Node.js, Express, MongoDB, Mongoose, Socket.IO
+
+## Project Structure
+
+- backend/ — API server, authentication, MongoDB models, and bdjobs sync service
+- frontend/ — Dashboard UI and client-side application logic
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18 or higher
+- npm
+- MongoDB instance
+
+### 1. Install dependencies
 
 ```bash
 cd backend && npm install
 cd ../frontend && npm install
 ```
 
-`backend/.env` holds the Mongo connection string, the port, the login credentials
-(`AUTH_EMAIL` / `AUTH_PASSWORD` / `AUTH_SECRET`), and the bdjobs session cookies.
-`frontend/.env.local` points the dashboard at the API:
+### 2. Configure environment variables
 
+Create a backend environment file using the existing example as a guide:
+
+```bash
+cp backend/.env.example backend/.env
 ```
+
+Fill in values for:
+
+- MONGO_URI
+- PORT
+- AUTH_EMAIL
+- AUTH_PASSWORD
+- AUTH_SECRET
+- BDJOBS_ACCESS_TOKEN
+- BDJOBS_REFRESH_TOKEN
+- BDJOBS_USER_ID
+- BDJOBS_GID
+- BDJOBS_SYNC_INTERVAL_MIN
+
+Create the frontend environment file:
+
+```bash
+cd frontend
+cp .env.example .env.local
+```
+
+Example:
+
+```env
 NEXT_PUBLIC_API_URL=http://localhost:5001
 ```
 
-## Run
+### 3. Run locally
 
-Terminal 1 — API on http://localhost:5001:
-
-```bash
-cd backend && npm run dev
-```
-
-Terminal 2 — dashboard on http://localhost:3000:
+Terminal 1 — backend:
 
 ```bash
-cd frontend && npm run dev
+cd backend
+npm run dev
 ```
 
-The backend runs a bdjobs sync on boot and then every `BDJOBS_SYNC_INTERVAL_MIN`
-minutes (default 5). "Sync bdjobs" in the UI triggers one on demand.
+Terminal 2 — frontend:
 
-## API
+```bash
+cd frontend
+npm run dev
+```
 
-- `GET /api/health` — API and database status
-- `POST /api/auth/login` — exchange email + password for a session token
+Open http://localhost:3000 in your browser.
 
-Every route below requires an `Authorization: Bearer <token>` header, as does the
-websocket handshake.
+## API Overview
 
-- `GET /api/jobs` — list jobs, newest first
-- `GET /api/jobs/stats` — counts per status
-- `POST /api/jobs` — create
-- `PUT /api/jobs/:id` — update
-- `DELETE /api/jobs/:id` — delete
-- `POST /api/sync/bdjobs` — pull applications from bdjobs now
+The backend exposes endpoints for health checks, authentication, job management, and bdjobs sync.
 
-Socket events: `job:created`, `job:updated`, `job:deleted`, `sync:complete`, `sync:error`.
+### Main endpoints
 
-Statuses: `saved`, `applied`, `interview`, `offer`, `rejected`.
+- GET /api/health
+- POST /api/auth/login
+- GET /api/jobs
+- GET /api/jobs/stats
+- POST /api/jobs
+- PUT /api/jobs/:id
+- DELETE /api/jobs/:id
+- POST /api/sync/bdjobs
 
-## bdjobs session
+## Deployment
 
-The sync authenticates with cookies exported from a logged-in bdjobs browser
-session. When `BDJOBS_ACCESS_TOKEN` expires the sync starts failing and the values
-in `backend/.env` need to be refreshed from the browser.
+The frontend is designed for deployment on Vercel, and the backend should be deployed to a Node.js hosting service such as Render, Railway, or similar.
+
+For production deployment, update the frontend environment variable to your live backend URL:
+
+```env
+NEXT_PUBLIC_API_URL=https://your-backend-url
+```
+
+## Notes
+
+The bdjobs sync depends on valid session values from a logged-in bdjobs browser session. If the sync stops working, refresh the bdjobs tokens in the backend environment file.
